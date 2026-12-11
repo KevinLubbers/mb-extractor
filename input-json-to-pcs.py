@@ -34,10 +34,8 @@ def navToPXorAX(response_check):
     if response_check:
         #nav to AX model
         pyautogui.press('down')
-        pyautogui.press('down')
     else:
         #nav to PX model
-        pyautogui.press('down')
         pyautogui.press('down')
         pyautogui.press('down')
         pyautogui.press('down')
