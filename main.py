@@ -42,7 +42,7 @@ if file_path:
 
         model_price = model_price[0].replace(",", "")
         model_price = model_price.replace("$", "")
-        model_list.append({"model": model_code[0], "options": [{"option": "*MDL", "name": "Base Price", "invoice": (int(model_price) * .8), "msrp": model_price, "type": "Price"}]})
+        model_list.append({"model": model_code[0], "options": [{"option": "*MDL", "name": "Base Price", "invoice": str(int(int(model_price) * .8)), "msrp": model_price, "type": "Price"}]})
 
     #start text patterns
     paint_text_pattern = re.compile(r"Paint\n(?:(?!Wheels).*\n)*Wheels\n")
@@ -102,7 +102,7 @@ if file_path:
         option_msrp = option_msrp.replace(",", "")
         if option_code not in seen_options:
             seen_options.add(option_code)
-            option_list.append({"option": option_code, "name": option_name, "invoice": (int(option_msrp) * .8), "msrp": option_msrp, "type": "Color"})
+            option_list.append({"option": option_code, "name": option_name, "invoice": str(int(int(option_msrp) * .8)), "msrp": option_msrp, "type": "Color"})
     #end paint transformations
 
     #start wheel transformations
@@ -152,7 +152,7 @@ if file_path:
         option_msrp = option_msrp.replace(",", "")
         if option_code not in seen_options:
             seen_options.add(option_code)
-            option_list.append({"option": option_code, "name": option_name, "invoice": (int(option_msrp) * .8), "msrp": option_msrp, "type": "Wheel"})
+            option_list.append({"option": option_code, "name": option_name, "invoice": str(int(int(option_msrp) * .8)), "msrp": option_msrp, "type": "Wheel"})
     #end wheel transformations
 
     #start upholstery transformations
@@ -169,9 +169,9 @@ if file_path:
         if option_code not in seen_options:
             seen_options.add(option_code)
         if "Headliner" in option_name:
-            option_list.append({"option": option_code, "name": option_name, "invoice": (int(option_msrp) * .8), "msrp": option_msrp, "type": "INTFT1"})
+            option_list.append({"option": option_code, "name": option_name, "invoice": str(int(int(option_msrp) * .8)), "msrp": option_msrp, "type": "INTFT1"})
         else:
-            option_list.append({"option": option_code, "name": option_name + " Interior Trim", "invoice": (int(option_msrp) * .8), "msrp": option_msrp, "type": "INT"})
+            option_list.append({"option": option_code, "name": option_name + " Interior Trim", "invoice": str(int(int(option_msrp) * .8)), "msrp": option_msrp, "type": "INT"})
 
     #start trim transformations
     for each_trim in trim_options:
@@ -186,7 +186,7 @@ if file_path:
         option_msrp = option_msrp.replace(",", "")
         if option_code not in seen_options:
             seen_options.add(option_code)
-            option_list.append({"option": option_code, "name": option_name, "invoice": (int(option_msrp) * .8), "msrp": option_msrp, "type": "Trim"})
+            option_list.append({"option": option_code, "name": option_name, "invoice": str(int(int(option_msrp) * .8)), "msrp": option_msrp, "type": "Trim"})
 
     #start package transformations
     for each_package in c_packages:
@@ -201,7 +201,7 @@ if file_path:
         option_msrp = option_msrp.replace(",", "")
         if option_code not in seen_options:
             seen_options.add(option_code)
-            option_list.append({"option": option_code, "name": option_name, "invoice": (int(option_msrp) * .8), "msrp": option_msrp, "type": "GROUP"})
+            option_list.append({"option": option_code, "name": option_name, "invoice": str(int(int(option_msrp) * .8)), "msrp": option_msrp, "type": "GROUP"})
 
     #start Port Installed Packages transformations
     for each_port_installed in port_installed_options:
@@ -216,7 +216,7 @@ if file_path:
         option_msrp = option_msrp.replace(",", "")
         if option_code not in seen_options:
             seen_options.add(option_code)
-            option_list.append({"option": option_code, "name": option_name + " (Port Installed)", "invoice": (int(option_msrp) * .8), "msrp": option_msrp, "type": "PORT"})
+            option_list.append({"option": option_code, "name": option_name + " (Port Installed)", "invoice": str(int(int(option_msrp) * .8)), "msrp": option_msrp, "type": "PORT"})
 
     #start Factory Options transformations
     for each_factory in factory_options:
@@ -231,7 +231,7 @@ if file_path:
         option_msrp = option_msrp.replace(",", "")
         if option_code not in seen_options:
             seen_options.add(option_code)
-            option_list.append({"option": option_code, "name": option_name, "invoice": (int(option_msrp) * .8), "msrp": option_msrp, "type": "IND"})
+            option_list.append({"option": option_code, "name": option_name, "invoice": str(int(int(option_msrp) * .8)), "msrp": option_msrp, "type": "IND"})
     #end looping through each patterns matches
 
     #add the options list to each model
