@@ -148,9 +148,8 @@ def addOption(invoice, msrp, differential=False):
 def addPaintsToColorChart(colors):
     #navigate to option description field, cant use option field because use of different option codes
     pyautogui.press('backspace')
-    pyautogui.press('tab')
     time.sleep(.5)
-    pyautogui.write("EXT", interval=0.1)
+    pyautogui.write("EXT1", interval=0.1)
     pyautogui.press('f5')
     time.sleep(.5)
     pyautogui.press('alt')
@@ -256,6 +255,33 @@ try:
         
         #using choice from earlier
         navToPXorAX(px_response)
+
+        #grab list of "old" options from PCS and compare to new options
+        for _ in range(7):
+            pyautogui.press('tab')
+        time.sleep(.5)
+        pyautogui.press('right')
+        pyautogui.keyDown('shift')
+        pyautogui.press('right')
+        pyautogui.press('pagedown')
+        pyautogui.press('pagedown')
+        pyautogui.press('pagedown')
+        pyautogui.press('pagedown')
+        pyautogui.keyUp('shift')
+        time.sleep(1)
+        pyautogui.hotkey('ctrl', 'c')
+        time.sleep(2)
+        copy_options = pyperclip.paste().strip()
+        lookup = []
+        #separate the code and name from the clipboard data
+        for line in copy_options.splitlines():
+            code, name = line.split(maxsplit=1)
+            lookup.append((code, name))
+        #return to option input field
+        for _ in range(7):
+            pyautogui.hotkey('shift', 'tab')
+        time.sleep(.5)
+        #end grabbing of "old" PCS options
         
         #used in loop to collect options based on certain conditions
         bad_options = []
@@ -272,33 +298,6 @@ try:
             display_list.append(display_text)
             if each_option["type"] == "Color" or each_option["type"] == "Trim-Color":
                 paint_list.append(each_option["option"])
-
-            #grab list of "old" options from PCS and compare to new options
-            for _ in range(7):
-                pyautogui.press('tab')
-            time.sleep(.5)
-            pyautogui.press('right')
-            pyautogui.keyDown('shift')
-            pyautogui.press('right')
-            pyautogui.press('pagedown')
-            pyautogui.press('pagedown')
-            pyautogui.press('pagedown')
-            pyautogui.press('pagedown')
-            pyautogui.keyUp('shift')
-            time.sleep(1)
-            pyautogui.hotkey('ctrl', 'c')
-            time.sleep(2)
-            copy_options = pyperclip.paste().strip()
-            lookup = []
-            #separate the code and name from the clipboard data
-            for line in copy_options.splitlines():
-                code, name = line.split(maxsplit=1)
-                lookup.append((code, name))
-            #return to option input field
-            for _ in range(7):
-                pyautogui.hotkey('shift', 'tab')
-            time.sleep(.5)
-            #end grabbing of "old" PCS options
 
             #write option code then check if it exists in PCS
             #add to bad options if doesnt exist
@@ -380,7 +379,7 @@ try:
         )
         
         #Log Info 
-        logger.info(f"Model: {each_model["model"]} - {each_model["name"]}")
+        logger.info(f"Model: {each_model["model"]}")
         logger.info(f"Bad Options: {bad_options}")
         logger.info(f"Good Options with Bad Prices: {bad_price}")
         logger.info(f"Good Options with Good Prices: {good_price}")
